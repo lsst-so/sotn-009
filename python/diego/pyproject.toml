@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ringss-sim"
+version = "0.1.0"
+description = "RINGSS turbulence-profiler simulation + reduction (Python port of A. Tokovinin's IDL)."
+requires-python = ">=3.8"
+dependencies = ["numpy", "scipy", "astropy", "matplotlib", "pandas", "seaborn"]
+
+# Flat modules (they import each other by bare name), installed top-level so
+#   `import simatm`, `from ringss_paths import datapath`, ... work from anywhere.
+# Install once from the repo:  pip install -e python/diego
+[tool.setuptools]
+py-modules = [
+    "simatm", "ringsim", "cubecoef", "statmom", "weights", "profrest",
+    "zernike", "zernikeplots", "testsimul", "autorunsimul", "ringss_paths",
+]
