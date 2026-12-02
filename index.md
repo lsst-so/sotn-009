@@ -10,7 +10,7 @@ RINGSS combines a scintillation sensor and a motion monitor, as designed by Toko
 
 We aim to upgrade an under-used DIMM telescope at Rubin (commonly refered to as Portable DIMM or DIMM:2) with three objectives in mind; the current Tower DIMM has a bias issue in certain weather conditions **(specify)**, as RINGSS will be more sensible to ground layer turbulence might be able to discern and reduce that bias, on another hand, as we said a larger RINGSS is more sensible to the ground layer due to more diffraction and higher Signal to Noise Ratio, so it picks up smaller atmosphere speckles and this size larger than 150mm was said by Tokovinin to be feasible but he didn't test it,[[3]](#bibliography) henceforth the investigative nature of this project. 
 
-*Full Epic: [RSO-163](https://rubinobs.atlassian.net/issues/?jql=parent%20%3D%20%22RSO-163%22%20ORDER%20BY%20created%20ASC)*
+*Jira Ticket: [RSO-163](https://rubinobs.atlassian.net/issues/?jql=parent%20%3D%20%22RSO-163%22%20ORDER%20BY%20created%20ASC)*
 
 ## 2. Theory
 
@@ -42,7 +42,7 @@ We can note that the complete RINGSS code separates in three sections; Acquisiti
 2. **`ringsim.py`** then turns that screen into what the camera would see. It loads `atm.npz`, applies the telescope's annular pupil and the defocus/spherical wavefront `(a4, a11)` to form the ring, then slides the pupil across the screen frame by frame at the inputted wind speed, forming a time-resolved cube of ring images with photon (Poisson) and read-out (Gaussian) noise added. The cube is then written as a FITS file, standing in for a real camera acquisition data cube.
 3. **`cubecoef.py`** reduces the cube the same way that on-sky would: it finds the ring, centers every frame (sub-pixel Fourier shift), and projects each frame onto a set of sector and cos/sin angular masks to extract per-frame coefficients.
 4. **`statmom.py`** turns those per-frame coefficients into statistics. It finds the variance and one-frame-lag covariance (statistical moments) of each angular mode (the power spectrum) and the differential radius variance of opposite sectors (the DIMM-like signal).
-5. **`weights.py`** computes, once per optical configuration, the altitude response functions (how strongly a layer at each height contributes to each measured mode) for two reference star colours, by the same Fresnel-propagation method used in simatm but run analytically per layer.
+5. **`weights.py`** computes, once per optical configuration, the altitude response functions (how strongly a layer at each height contributes to each measured mode) for two reference star colours, by the same Fresnel-propagation method used in simatm but run analytically per layer. As these weights depend only on the hardware, they are stored so they are retrieved faster,
 6. **`profrest.py`** does the inversion: it noise-subtracts and saturation-corrects the measured power, fits it against the weights with a non-negative least-squares (`nnls`) solver to recover the turbulence profile `J(h)`, and from that profile reads out the scintillation (total), free-atmosphere and sector seeings, the wind speed, coherence time and isoplanatic angle.
 7. **`testsimul.py`** is the main script that calls all previous stages in sequence, then computes and stores the final measurements in a `.csv` file to analyze later, along with the inputs and outputs. `autorunsimul.py` only takes the `testsimul.py` driver, inputs values hard-coded or from a parameter file and runs several times the script.
 
@@ -65,13 +65,11 @@ In short, the sector and scintillation seeings reproduce their matched on-sky ch
 
 ## 6. Conclusion
 
-(ToDo - Conclusion + Future work)
+(ToDo - Conclusion)
 
 ## 7. Future work
 
-- The acquisition software still needs to be created and implemented, as we only ran a dry-test.
-- We would like to have the telescope at 8th Floor, to compare straight with LSSTCam and its seeing measurements (DIMM-like, Donut Blur).
-- The Mako G-040B camera still needs to be characterized, as this impacts how the instrument works.
+As our time was limited and the IDL ports required a lot of learning and troubleshooting, we still have some tasks to do or the delegate in the future. The camera still has to be characterized, for which we have a white LED board to allow us a flat white image, as the RON and the gain of the camera affect the processing, and we need this camera both for RINGSS and to upgrade the Tower DIMM. To prepare for a full deployment we also need to adjust the acquisition software, as the already existing scripts are fit for the smaller RINGSS and its camera, and it'll be useful for a possible full-on campaign in all Cerro Pachón. Finally it would be useful if we contrasted this data with satellite and atmospheric data.
 
 (bibliography)=
 ## 8. Bibliography
