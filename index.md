@@ -1,18 +1,14 @@
 # DIMM to RINGSS Upgrade
 
 ```{abstract}
-Documentation regarding our Portable DIMM to RINGSS upgrade. This involved recreation of the optical model, translation and testing
-of the numerical model from IDL to Python and characterization of hardware. 
-This is based on Andrei Tokovinin work, who has helped us designing this iteration.
+In an era with ever-growing telescopes and cameras, reliable atmosphere monitors are necessary as ever. From DIMM to MASS, these monitors have been constantly evolving, with different challenges and caveats in their construction and design. In the last decade, Andrei Tokovinin and collaborators introduced the Ring Image Next Generation Scintillation Sensor (RINGSS) as a new solution for turbulence profiling and atmosphere characterization.[[4]](#bibliography) Here we present the development, simulation and understanding of a new iteration of RINGSS, this time on a 304mm telescope.
 ```
 
 ## 1. Overview and Objective
 
-In an era with ever-growing telescopes and cameras, reliable atmosphere monitors are necessary as ever. From DIMM to MASS these monitors have been constantly evolving, with different challenges and caveats in their construction and design. In the last decade, Andrei Tokovinin and collaborators introduced the Ring Image Next Generation Scintillation Sensor (RINGSS) as a new solution for turbulence profiling and atmosphere characterization.[[4]](#bibliography) **Move this to abstract**
+RINGSS combines a scintillation sensor and a motion monitor, as designed by Tokovinin, in a compact 127mm off-the-shelf telescope, in combination with a set of lenses and a camera capable of over one-thousand frames per second in a small region of interest[[3]](#bibliography), all this to maintain a quick processing time and low-cost equipment.[[5]](#bibliography) We then take this idea and tackle it with a question, "Can we develop a bigger diameter RINGSS?". 
 
-RINGSS combines a scintillation sensor and a motion monitor, as designed by Tokovinin, in a compact 127mm off-the-shelf telescope, in combination with a set of lenses and a camera capable of over one-thousand frames per second in a relatively small region of interest[[3]](#bibliography), all this to maintain a quick processing time and low-cost equipment.[[5]](#bibliography) We then take this idea and tackle it with a question, "Can we develop a bigger diameter RINGSS?". We aim to upgrade an under-used DIMM telescope at Rubin (commonly refered to as Portable DIMM or DIMM:2) ~with three objectives in mind;~ and with minimal changes implement a RINGSS in a only-theorized 304mm telescope.[[3]](#bibliography)
-
-Even though we developed most part of python scripts, and the other half was already done by Andrei, we have not yet tested the telescope on-sky.
+We aim to upgrade an under-used DIMM telescope at Rubin (commonly refered to as Portable DIMM or DIMM:2) with three objectives in mind; the current Tower DIMM has a bias issue in certain weather conditions **(specify)**, as RINGSS will be more sensible to ground layer turbulence might be able to discern and reduce that bias, on another hand, as we said a larger RINGSS is more sensible to the ground layer due to more diffraction and higher Signal to Noise Ratio, so it picks up smaller atmosphere speckles and this size larger than 150mm was said by Tokovinin to be feasible but he didn't test it,[[3]](#bibliography) henceforth the investigative nature of this project. 
 
 *Full Epic: [RSO-163](https://rubinobs.atlassian.net/issues/?jql=parent%20%3D%20%22RSO-163%22%20ORDER%20BY%20created%20ASC)*
 
