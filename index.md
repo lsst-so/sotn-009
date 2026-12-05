@@ -65,7 +65,7 @@ In short, the sector and scintillation seeings reproduce their matched on-sky ch
 
 ## 6. Conclusion
 
-(ToDo)
+From this, we can conclude that the Python port works closely like the original simulation, but it still needs some debugging and adjustments to recreate closely a real atmosphere, i.e. adjust the intensity of the screen to better represent SNR and Scintillation Seeing, or to add a consistent wind simulator. Even though, it let us estimate how the new configuration will work, so we can confidently continue with the hardware assembly of it, which should happen next 2027.
 
 ## 7. Pending work
 
