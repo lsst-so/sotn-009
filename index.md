@@ -54,7 +54,7 @@ As the current Tower DIMM at Rubin, we are using an IOptron Ritchey-Chretien 12"
 
 This configuration will be dry-tested on sky, with pending acquisition software and fully deployed on 2027.
 
-![3DLayout lens}(./images/3DLayout2.jpg)
+![3DLayout lens](./images/3DLayout2.jpg)
 
 ## 5. Testing
 
